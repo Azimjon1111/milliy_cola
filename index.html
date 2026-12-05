@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milliy Cola — milliy ta'm, xalqaro sifat</title>
+<meta name="description" content="Milliy Cola — O'zbekistonda ishlab chiqariladigan klassik ta'mli gazlangan ichimlik. Brend tarixi, tarkibi, laboratoriya xulosalari va brend filmi.">
+<meta name="theme-color" content="#CE1130">
+<link rel="icon" href="assets/logo-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#CE1130; --red-deep:#A30B24; --blue:#2B7FD0; --blue-deep:#1B5FA6;
+  --cola:#160705; --cola-2:#2A0F0A; --foam:#FFF7EC; --ink:#1D0E0B; --muted:#6E5A55;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--foam);line-height:1.55;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.98;letter-spacing:-.02em}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding-inline:var(--pad)}
+
+/* ---------- preloader ---------- */
+#pre{position:fixed;inset:0;z-index:100;background:var(--red);display:grid;place-items:center;transition:clip-path .9s cubic-bezier(.7,0,.2,1);clip-path:circle(150% at 50% 50%)}
+#pre.done{clip-path:circle(0% at 50% 50%);pointer-events:none}
+#pre img{width:min(46vw,300px);animation:prePop 1.1s cubic-bezier(.2,.9,.3,1.2) both}
+#pre i{position:absolute;bottom:12vh;width:140px;height:3px;background:rgba(255,255,255,.25);border-radius:3px;overflow:hidden}
+#pre i::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:preBar 1.4s ease-in-out both}
+@keyframes prePop{from{opacity:0;transform:scale(.7) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes preBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s,box-shadow .35s,transform .35s}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+header.solid{background:var(--red);box-shadow:0 8px 30px rgba(110,5,25,.35)}
+header .logo img{height:44px;width:auto}
+nav{display:flex;gap:clamp(14px,2.4vw,34px)}
+nav a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;position:relative;padding:6px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .3s}
+nav a:hover::after,nav a.on::after{transform:scaleX(1);transform-origin:left}
+.tel{color:#fff;text-decoration:none;font-family:var(--display);font-weight:700;font-size:17px;border:1.5px solid rgba(255,255,255,.6);padding:9px 16px;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s}
+.tel:hover{background:#fff;color:var(--red)}
+@media(max-width:860px){nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;color:#fff;display:flex;align-items:flex-end;background:var(--cola);overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(22,7,5,.55) 0%,rgba(22,7,5,.15) 35%,rgba(22,7,5,.88) 100%)}
+#bubbles{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;z-index:3;padding-bottom:clamp(90px,14vh,150px);padding-top:120px}
+.hero h1{font-size:clamp(64px,13.5vw,220px);font-style:italic;letter-spacing:-.045em;line-height:.84}
+.hero h1 span{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .08em .12em 0}
+.hero h1 b{display:inline-block;font-weight:800;transform:translateY(110%) rotate(6deg);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.ready .hero h1 b{transform:none}
+.hero h1 span:nth-child(2) b{transition-delay:.12s}
+.hero p{max-width:34ch;font-size:clamp(17px,1.5vw,21px);margin-top:22px;opacity:0;transform:translateY(16px);transition:opacity .8s .5s,transform .8s .5s}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;opacity:0;transform:translateY(16px);transition:opacity .8s .7s,transform .8s .7s}
+.ready .hero p,.ready .hero .cta{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:17px;text-decoration:none;padding:15px 26px;border-radius:999px;border:0;cursor:pointer;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#fff;color:var(--red)}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(8px)}.btn.ghost:hover{background:#fff;color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.wave{position:absolute;left:0;right:0;bottom:-1px;z-index:3;width:100%;height:clamp(50px,9vw,130px)}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--blue);color:#fff;overflow:hidden;padding:16px 0;font-family:var(--display);font-weight:700;font-size:clamp(18px,2vw,26px);white-space:nowrap}
+.ticker div{display:inline-flex;gap:0;animation:tick 38s linear infinite}
+.ticker span{padding-inline:22px;display:inline-flex;align-items:center;gap:44px}
+.ticker span::after{content:"";width:12px;height:12px;background:#fff;transform:rotate(45deg);opacity:.75}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- manifesto ---------- */
+.manifesto{padding:clamp(90px,14vw,190px) 0 clamp(70px,10vw,140px)}
+.manifesto h2{font-size:clamp(34px,5.6vw,86px);max-width:17ch;font-weight:700;letter-spacing:-.03em;line-height:1.02}
+.manifesto h2 .w,.manifesto p .w{opacity:.13;transition:opacity .35s}
+.manifesto h2 .w.lit,.manifesto p .w.lit{opacity:1}
+.manifesto p{font-size:clamp(18px,1.7vw,24px);max-width:56ch;margin-top:34px;color:var(--ink)}
+.manifesto .src{font-size:14px;color:var(--muted);margin-top:18px}
+
+/* ---------- facts ---------- */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-top:clamp(50px,7vw,90px)}
+.fact{padding:26px 22px 30px 0;border-bottom:1px solid rgba(29,14,11,.18)}
+.fact+.fact{padding-left:22px;border-left:1px solid rgba(29,14,11,.18)}
+.fact strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,76px);letter-spacing:-.04em;line-height:1;color:var(--red)}
+.fact:nth-child(even) strong{color:var(--blue-deep)}
+.fact span{display:block;margin-top:10px;font-size:15.5px;color:var(--muted);max-width:26ch}
+@media(max-width:900px){.facts{grid-template-columns:1fr 1fr}.fact:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:520px){.facts{grid-template-columns:1fr}.fact+.fact{padding-left:0;border-left:0}}
+
+/* ---------- product ---------- */
+.product{position:relative;background:radial-gradient(120% 90% at 70% 100%,#5a1a08 0%,var(--cola-2) 38%,var(--cola) 72%);color:#fff;padding:clamp(80px,11vw,160px) 0;overflow:hidden}
+.bigword{position:absolute;top:2%;left:-2%;font-family:var(--display);font-weight:800;font-style:italic;font-size:clamp(120px,27vw,460px);letter-spacing:-.06em;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.09);white-space:nowrap;pointer-events:none;will-change:transform}
+.product .grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,80px);align-items:center}
+.shot{border-radius:26px;overflow:hidden;position:relative;aspect-ratio:16/11;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.shot img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.product h2{font-size:clamp(40px,5.4vw,84px)}
+.product .lead{font-size:clamp(17px,1.4vw,20px);margin-top:20px;color:rgba(255,255,255,.82);max-width:46ch}
+.sizes{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.sizes button{font-family:var(--display);font-weight:800;font-size:22px;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.35);border-radius:18px;padding:14px 22px;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.sizes button small{display:block;font-family:var(--body);font-weight:400;font-size:13px;opacity:.75;margin-top:2px}
+.sizes button[aria-pressed=true]{background:var(--red);border-color:var(--red);transform:translateY(-4px)}
+.sizenote{min-height:48px;margin-top:16px;color:rgba(255,255,255,.75);font-size:15.5px;max-width:46ch}
+.comp{margin-top:clamp(50px,7vw,90px);position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.14);border-radius:22px;overflow:hidden}
+.comp div{background:rgba(22,7,5,.72);padding:24px 22px;backdrop-filter:blur(6px)}
+.comp h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.comp p{font-size:14.5px;color:rgba(255,255,255,.7);margin-top:8px}
+.keep{position:relative;margin-top:26px;font-size:15px;color:rgba(255,255,255,.7);max-width:90ch}
+@media(max-width:900px){.product .grid{grid-template-columns:1fr}.comp{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.comp{grid-template-columns:1fr}}
+
+/* ---------- quality ---------- */
+.quality{padding:clamp(80px,11vw,160px) 0;background:#fff}
+.quality .top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:end}
+.quality h2{font-size:clamp(38px,5vw,78px);max-width:12ch}
+.quality .top p{font-size:clamp(17px,1.35vw,20px);color:var(--muted);max-width:50ch}
+.lab{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,60px);margin-top:clamp(40px,6vw,80px);align-items:stretch}
+.lab figure{border-radius:26px;overflow:hidden;position:relative;min-height:340px}
+.lab figure img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.reveal{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+.reveal.in{clip-path:inset(0 0 0 0)}
+.tests{list-style:none;display:grid;gap:0;border-top:2px solid var(--ink)}
+.tests li{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(29,14,11,.16)}
+.tests b{font-family:var(--display);font-weight:700;font-size:clamp(19px,1.7vw,25px);letter-spacing:-.01em}
+.tests em{font-style:normal;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.2vw,34px);color:var(--red);white-space:nowrap}
+.tests small{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.meter{grid-column:1/-1;height:6px;border-radius:6px;background:#F1E6DC;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--red));border-radius:6px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.in .meter i{width:var(--w)}
+@media(max-width:900px){.quality .top,.lab{grid-template-columns:1fr}}
+
+/* ---------- film ---------- */
+.film{background:var(--red);color:#fff;padding:clamp(70px,9vw,130px) 0 clamp(80px,10vw,150px);position:relative;overflow:hidden}
+.girih{position:absolute;top:0;bottom:0;left:0;width:clamp(40px,9vw,150px);opacity:.9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3Cpath d='M0 0l20 20M80 0L60 20M0 80l20-20M80 80L60 60M40 0v12M40 68v12M0 40h12M68 40h12'/%3E%3C/g%3E%3C/svg%3E");background-size:clamp(40px,9vw,150px) auto;animation:slide 30s linear infinite}
+.girih.r{left:auto;right:0;animation-direction:reverse}
+@keyframes slide{to{background-position:0 600px}}
+.film .wrap{position:relative;max-width:1180px}
+.film h2{font-size:clamp(40px,6vw,96px);font-style:italic;text-align:center}
+.film .sub{text-align:center;margin:16px auto 0;max-width:52ch;color:rgba(255,255,255,.88);font-size:clamp(16px,1.3vw,19px)}
+.player{position:relative;margin-top:clamp(30px,4vw,56px);border-radius:28px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 50px 100px rgba(80,0,15,.6);transform:scale(.86);transition:transform .2s linear}
+.player video{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(22,7,5,.15),rgba(22,7,5,.55));display:grid;place-items:center;color:#fff;transition:opacity .4s}
+.play.off{opacity:0;pointer-events:none}
+.play span{width:clamp(84px,10vw,132px);aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center;position:relative;transition:transform .3s}
+.play:hover span{transform:scale(1.08)}
+.play span::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:ring 2s ease-out infinite}
+.play svg{width:38%;margin-left:8%}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.film .cap{text-align:center;margin-top:18px;font-size:14.5px;color:rgba(255,255,255,.8)}
+
+/* ---------- timeline ---------- */
+.story{padding:clamp(80px,11vw,160px) 0;background:var(--foam)}
+.story h2{font-size:clamp(38px,5vw,78px);max-width:14ch}
+.tl{position:relative;margin-top:clamp(40px,6vw,80px);padding-left:clamp(28px,5vw,64px)}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:rgba(29,14,11,.14)}
+.tl .bar{position:absolute;left:5px;top:6px;width:2px;height:0;background:var(--red)}
+.ev{position:relative;display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:10px 40px;padding:0 0 clamp(34px,4vw,56px)}
+.ev::before{content:"";position:absolute;left:calc(-1 * clamp(28px,5vw,64px));top:8px;width:12px;height:12px;border-radius:50%;background:var(--foam);border:2px solid rgba(29,14,11,.3);transition:background .4s,border-color .4s,transform .4s}
+.ev.in::before{background:var(--red);border-color:var(--red);transform:scale(1.35)}
+.ev time{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.3vw,34px);letter-spacing:-.02em;color:var(--red);line-height:1.1}
+.ev h3{font-size:clamp(21px,2vw,29px);font-weight:700;letter-spacing:-.015em;line-height:1.12}
+.ev p{color:var(--muted);margin-top:8px;max-width:62ch;font-size:16.5px}
+.ev>div{opacity:.25;transform:translateX(18px);transition:opacity .6s,transform .6s}
+.ev.in>div{opacity:1;transform:none}
+@media(max-width:700px){.ev{grid-template-columns:1fr}}
+
+/* ---------- reach ---------- */
+.reach{background:var(--blue);color:#fff;padding:clamp(80px,10vw,150px) 0 0;position:relative;overflow:hidden}
+.reach .head{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,80px);align-items:end}
+.reach h2{font-size:clamp(38px,5.2vw,82px)}
+.reach .head p{font-size:clamp(17px,1.35vw,20px);color:rgba(255,255,255,.9);max-width:48ch}
+.strip{display:flex;gap:18px;margin-top:clamp(40px,6vw,70px);padding-inline:var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 min(78vw,560px);scroll-snap-align:center;border-radius:24px;overflow:hidden;position:relative;aspect-ratio:16/10;transition:transform .5s}
+.strip figure:hover{transform:translateY(-8px) rotate(-.6deg)}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;background:linear-gradient(0deg,rgba(22,7,5,.8),transparent);font-weight:500;font-size:15.5px}
+.regions{margin-top:clamp(40px,6vw,70px);background:var(--blue-deep)}
+.reach .ticker{background:transparent;font-size:clamp(22px,3vw,44px);padding:22px 0}
+@media(max-width:900px){.reach .head{grid-template-columns:1fr}}
+
+/* ---------- vaqf ---------- */
+.vaqf{background:#fff;padding:clamp(70px,9vw,130px) 0}
+.vaqf .box{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px);align-items:center}
+.vaqf figure{border-radius:26px;overflow:hidden;aspect-ratio:4/3}
+.vaqf figure img{width:100%;height:100%;object-fit:cover}
+.vaqf h2{font-size:clamp(34px,4.2vw,64px);max-width:16ch}
+.vaqf p{font-size:clamp(17px,1.35vw,20px);color:var(--muted);margin-top:20px;max-width:56ch}
+@media(max-width:900px){.vaqf .box{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+.contact{background:var(--cola);color:#fff;padding:clamp(80px,11vw,160px) 0 0;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(46px,9vw,150px);font-style:italic;letter-spacing:-.04em}
+.contact .big{display:inline-block;margin-top:18px;font-family:var(--display);font-weight:800;font-size:clamp(34px,6.4vw,104px);letter-spacing:-.03em;color:#fff;text-decoration:none;background:linear-gradient(90deg,var(--red),var(--red)) 0 100%/100% 6px no-repeat;transition:background-size .4s,color .3s;padding-bottom:4px}
+.contact .big:hover{background-size:100% 100%}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:clamp(50px,7vw,90px);padding-top:30px;border-top:1px solid rgba(255,255,255,.18)}
+.cols h3{font-size:15px;font-family:var(--body);font-weight:500;letter-spacing:0;color:rgba(255,255,255,.55);line-height:1.4}
+.cols p,.cols a{display:block;margin-top:8px;font-size:17px;color:#fff;text-decoration:none}
+.cols a:hover{text-decoration:underline}
+.cols small{display:block;color:rgba(255,255,255,.55);font-size:13.5px;margin-top:4px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+footer{margin-top:clamp(50px,7vw,90px);border-top:1px solid rgba(255,255,255,.18);padding:26px 0 34px;font-size:14px;color:rgba(255,255,255,.6)}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center}
+footer img{height:34px}
+footer a{color:#fff}
+details{margin-top:22px}
+summary{cursor:pointer;color:#fff;font-weight:500}
+details ol{margin:14px 0 0 20px;display:grid;gap:6px;max-width:90ch}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .manifesto .w{opacity:1!important}.reveal{clip-path:none}.player{transform:none!important}
+  .hero h1 b,.hero p,.hero .cta{transform:none;opacity:1}.ev>div{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="pre" aria-hidden="true"><img src="assets/logo-white.png" alt=""><i></i></div>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Milliy Cola — sahifa boshi"><img src="assets/logo-white.png" alt="Milliy Cola"></a>
+    <nav aria-label="Asosiy">
+      <a href="#brend">Brend</a>
+      <a href="#mahsulot">Mahsulot</a>
+      <a href="#sifat">Sifat</a>
+      <a href="#film">Film</a>
+      <a href="#tarix">Tarix</a>
+      <a href="#aloqa">Aloqa</a>
+    </nav>
+    <a class="tel" href="tel:+998990005555">99 000 55 55</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <video autoplay muted loop playsinline poster="assets/valley.jpg" aria-hidden="true">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+  <canvas id="bubbles" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1><span><b>Milliy</b></span> <span><b>ta'm!</b></span></h1>
+    <p>Klassik ta'mli gazlangan ichimlik. O'zbekistonda ishlab chiqariladi: milliy mahsulot, xalqaro sifat.</p>
+    <div class="cta">
+      <a class="btn red" href="#film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Brend filmini ko'rish</a>
+      <a class="btn ghost" href="#mahsulot">Mahsulot bilan tanishish</a>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#2B7FD0" d="M0 96C240 20 420 20 640 62s420 68 800-34v102H0z"/>
+  </svg>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Klassik ta'm</span><span>Classic taste</span><span>Milliy mahsulot</span><span>Xalqaro sifat</span><span>Milliy ta'm</span><span>Национальный вкус</span>
+  <span>Klassik ta'm</span><span>Classic taste</span><span>Milliy mahsulot</span><span>Xalqaro sifat</span><span>Milliy ta'm</span><span>Национальный вкус</span>
+</div></div>
+
+<section class="manifesto" id="brend">
+  <div class="wrap">
+    <h2 data-words>Milliy qadriyatlardan ilhomlangan, o'zimizning cola.</h2>
+    <p data-words>Brend o'zini shunday tanishtiradi: milliy qadriyatlardan ilhom olib, o'z milliy brendini yaratishni niyat qilgan va toza, sifatli mahsulot uchun eng yaxshi texnologiyalarni tanlagan. Yetkazib berish butun O'zbekiston bo'ylab yo'lga qo'yilgan — ichimlik viloyat va tuman do'konlarida sotiladi.</p>
+    <p class="src">Brendning rasmiy YouTube kanalidagi tavsif asosida.</p>
+
+    <div class="facts">
+      <div class="fact"><strong data-count="3">3</strong><span>hajm: 0,5 · 1 · 1,5 litrli PET idish</span></div>
+      <div class="fact"><strong data-count="0.00" data-dec="2" data-suf="%">0,00%</strong><span>alkogol — «Texnostandart neo» laboratoriyasi xulosasi, 2024</span></div>
+      <div class="fact"><strong data-count="39" data-suf="K">39K</strong><span>kuzatuvchi brendning @milliycola Instagram sahifasida</span></div>
+      <div class="fact"><strong data-count="14">14</strong><span>hudud: brendga ko'ra, 12 viloyat, Qoraqalpog'iston va Toshkent shahri do'konlarida</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="product" id="mahsulot">
+  <div class="bigword" aria-hidden="true" data-drift>Milliy Cola</div>
+  <div class="wrap">
+    <div class="grid">
+      <div class="shot reveal"><img src="assets/bottles.jpg" alt="Qizil qopqoqli beshta Milliy Cola shishasi qora fonda" data-par></div>
+      <div>
+        <h2>Bitta ta'm, uch xil hajm</h2>
+        <p class="lead">Milliy Cola — klassik cola ta'midagi alkogolsiz gazlangan ichimlik. Qizil qopqoq, qizil-ko'k yorliq va girih naqshi uni peshtaxtada darrov tanitadi.</p>
+        <div class="sizes" role="group" aria-label="Hajmni tanlang">
+          <button aria-pressed="true" data-note="Yo'lga, tushlikka, sport zalidan keyin — bir kishilik hajm.">0,5 L<small>yoningizda</small></button>
+          <button aria-pressed="false" data-note="Ikki-uch kishilik dasturxon uchun qulay o'rta hajm.">1 L<small>juftlikka</small></button>
+          <button aria-pressed="false" data-note="Osh, oilaviy yig'in va mehmon kutish uchun katta idish.">1,5 L<small>dasturxonga</small></button>
+        </div>
+        <p class="sizenote" id="sizenote" aria-live="polite">Yo'lga, tushlikka, sport zalidan keyin — bir kishilik hajm.</p>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div><h3>Suv va shakar</h3><p>Ichimlikning asosi.</p></div>
+      <div><h3>Shakar koleri</h3><p>Colaga xos to'q rangni beruvchi karamel bo'yog'i.</p></div>
+      <div><h3>Ortofosfat kislota</h3><p>Kislotalilikni tartibga soladi, ta'mga o'tkirlik beradi.</p></div>
+      <div><h3>Kofein</h3><p>Litriga 100 mg dan oshmaydi.</p></div>
+      <div><h3>«MEY COLA» aromatizatori</h3><p>Tabiiy aromatizator — cola ta'mining o'zi.</p></div>
+      <div><h3>Natriy benzoat</h3><p>Konservant sifatida qo'shiladi.</p></div>
+    </div>
+    <p class="keep">Saqlash: 0 °C dan +25 °C gacha, quruq va salqin joyda, quyosh nuridan uzoqda, nisbiy namlik 75% dan oshmasin. Ochilgach — muzlatgichda +2…+8 °C da, 24 soatgacha. Sovutilgan holda iching. Qadoq qayta ishlanadi. Tarkib ishlab chiqaruvchi — Sayhun Group Bottlers — saytidagi mahsulot sahifasidan olingan.</p>
+  </div>
+</section>
+
+<section class="quality" id="sifat">
+  <div class="wrap">
+    <div class="top">
+      <h2>Laboratoriyada tekshirilgan</h2>
+      <p>2024-yil avgustida Raqobat va iste'molchilar huquqlarini himoya qilish qo'mitasi hamkor tashkilotlar bilan uch ichimlikni — Milliy Cola, Coca-Cola va Pepsi'ni birga tekshirdi. Xulosa: natijalar amaldagi me'yorlarga mos, ichimlik iste'molga yaroqli.</p>
+    </div>
+    <div class="lab">
+      <figure class="reveal"><img src="assets/lab.jpg" alt="Laboratoriya xodimi kolbadagi cola namunasini tekshirmoqda"></figure>
+      <ul class="tests">
+        <li><b>Alkogol miqdori</b><em>0,00%</em><div class="meter"><i style="--w:2%"></i></div><small>«Texnostandart neo» laboratoriyasi</small></li>
+        <li><b>Karbonat angidrid (gaz)</b><em>0,42%</em><div class="meter"><i style="--w:42%"></i></div><small>«Texnostandart neo» laboratoriyasi</small></li>
+        <li><b>Simob, kadmiy, qo'rg'oshin</b><em>me'yorda</em><div class="meter"><i style="--w:100%"></i></div><small>Sanepidqo'mitaning Toshkent shahar boshqarmasi laboratoriyasi: og'ir metallar ruxsat etilgan chegarada</small></li>
+        <li><b>Yorliqdagi ma'lumot</b><em>to'liq</em><div class="meter"><i style="--w:100%"></i></div><small>Ishlab chiqaruvchi, yaroqlilik muddati va tarkib davlat tilida yozilgan; mahsulot sertifikatlangan — Texnik jihatdan tartibga solish agentligi</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <div class="girih" aria-hidden="true"></div><div class="girih r" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>Buloqdan do'kongacha</h2>
+    <p class="sub">Tog' suvi, ishlab chiqarish liniyasi, laboratoriya, yuk mashinalari va peshtaxta — brend filmi butun yo'lni ikki yarim daqiqada ko'rsatadi.</p>
+    <div class="player" id="player">
+      <video id="filmv" preload="none" playsinline poster="assets/truck.jpg">
+        <source src="assets/film.mp4" type="video/mp4">
+      </video>
+      <button class="play" id="playbtn" aria-label="Filmni ijro etish"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>
+    </div>
+    <p class="cap">Milliy Cola brend filmi · 2 daqiqa 30 soniya · ovoz bilan</p>
+  </div>
+</section>
+
+<section class="story" id="tarix">
+  <div class="wrap">
+    <h2>Yosh brendning qisqa yo'li</h2>
+    <div class="tl" id="tl">
+      <span class="bar" id="tlbar"></span>
+      <article class="ev"><time datetime="2022-01-06">2022, yanvar</time><div><h3>Zavod ro'yxatdan o'tdi</h3><p>«Sayhun Group Bottlers» MCHJ 2022-yil 6-yanvarda tashkil topdi. Korxona Toshkent viloyati Bo'stonliq tumani, G'azalkent shahrida joylashgan; ichimlik suvi va alkogolsiz ichimliklar ishlab chiqaradi.</p></div></article>
+      <article class="ev"><time datetime="2023-12">2023, dekabr</time><div><h3>Milliy Cola tilga tushdi</h3><p>Yangi mahalliy cola haqida ilk maqola va videosharhlar chiqdi. Nashrlar ta'mini mashhur xalqaro colalarga juda yaqin deb ta'rifladi, qadoqdagi milliy naqshlarni alohida qayd etdi.</p></div></article>
+      <article class="ev"><time datetime="2024-01-15">2024, yanvar</time><div><h3>«Milliy Cola Group» MCHJ</h3><p>15-yanvarda Toshkentning Chilonzor tumanida alkogolsiz ichimliklar ulgurji savdosi bilan shug'ullanuvchi alohida kompaniya ro'yxatdan o'tdi.</p></div></article>
+      <article class="ev"><time datetime="2024-03-26">2024, mart</time><div><h3>«Vaqf» fondi bilan kelishuv</h3><p>Ramazon oyida Milliy Cola va Sayhun brendlari savdosidan tushgan daromadning bir qismi «Vaqf» xayriya jamoat fondiga yo'naltirildi.</p></div></article>
+      <article class="ev"><time datetime="2024-08-07">2024, avgust</time><div><h3>Davlat tekshiruvidan o'tdi</h3><p>Coca-Cola va Pepsi bilan bir qatorda laboratoriyada sinovdan o'tkazildi va iste'molga yaroqli deb topildi.</p></div></article>
+      <article class="ev"><time>Bugun</time><div><h3>Uch davlatga eksport qiluvchi zavod</h3><p>Eksportchilar katalogiga ko'ra, Sayhun Group Bottlers'da 300 ga yaqin xodim ishlaydi, korxona FSSC 22000 sertifikatiga ega, mahsulotlari ichki bozordan tashqari Qozog'iston, Qirg'iziston va Rossiyaga yetkaziladi.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="reach">
+  <div class="wrap head">
+    <h2>Har bir do'kon peshtaxtasiga</h2>
+    <p>Qizil-ko'k furgonlar ichimlikni zavoddan ombor va do'konlarga tashiydi. Brendning aytishicha, bugun Milliy Cola barcha viloyat va tumanlardagi savdo nuqtalarida bor.</p>
+  </div>
+  <div class="strip" id="strip">
+    <figure><img src="assets/line.jpg" alt="Ishlab chiqarish liniyasida xodim Milliy Cola qadoqlarini tekshirmoqda" loading="lazy"><figcaption>Liniyadan chiqqan har bir qadoq ko'zdan kechiriladi</figcaption></figure>
+    <figure><img src="assets/loading.jpg" alt="Milliy Cola yorlig'i tushirilgan yuk mashinasi omborda yuklanmoqda" loading="lazy"><figcaption>Ombordan yuklash</figcaption></figure>
+    <figure><img src="assets/team-brief.jpg" alt="Oq futbolka va kepkadagi savdo jamoasi ertalabki yig'ilishda" loading="lazy"><figcaption>Savdo jamoasining ertalabki yig'ilishi</figcaption></figure>
+    <figure><img src="assets/truck.jpg" alt="Yon tomonida Milliy Cola logotipi bor yetkazib berish furgoni" loading="lazy"><figcaption>Yetkazib berish furgoni yo'lda</figcaption></figure>
+    <figure><img src="assets/shop.jpg" alt="Xaridor do'kon muzlatgichidan Milliy Cola olmoqda" loading="lazy"><figcaption>Va nihoyat — xaridorning qo'lida</figcaption></figure>
+  </div>
+  <div class="regions"><div class="ticker" aria-label="Hududlar: Toshkent shahri, Toshkent viloyati, Andijon, Farg'ona, Namangan, Sirdaryo, Jizzax, Samarqand, Qashqadaryo, Surxondaryo, Buxoro, Navoiy, Xorazm, Qoraqalpog'iston"><div aria-hidden="true">
+    <span>Toshkent sh.</span><span>Toshkent</span><span>Andijon</span><span>Farg'ona</span><span>Namangan</span><span>Sirdaryo</span><span>Jizzax</span><span>Samarqand</span><span>Qashqadaryo</span><span>Surxondaryo</span><span>Buxoro</span><span>Navoiy</span><span>Xorazm</span><span>Qoraqalpog'iston</span>
+    <span>Toshkent sh.</span><span>Toshkent</span><span>Andijon</span><span>Farg'ona</span><span>Namangan</span><span>Sirdaryo</span><span>Jizzax</span><span>Samarqand</span><span>Qashqadaryo</span><span>Surxondaryo</span><span>Buxoro</span><span>Navoiy</span><span>Xorazm</span><span>Qoraqalpog'iston</span>
+  </div></div></div>
+</section>
+
+<section class="vaqf">
+  <div class="wrap box">
+    <figure class="reveal"><img src="assets/team.jpg" alt="Milliy Cola jamoasi brend furgonlari oldida"></figure>
+    <div>
+      <h2>Chanqoqni bosadi, savobga sherik qiladi</h2>
+      <p>2024-yil Ramazonida brend «Vaqf» xayriya jamoat fondi bilan kelishuv imzoladi: savdodan tushgan daromadning bir qismi muhtojlarga, avvalo yetim bolalarga — kiyim-kechak va dori-darmon uchun yo'naltirildi. Fond rahbari Isoxon Abdullayev xaridorlarni shu orqali xayrli ishga hissa qo'shishga chaqirdi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="aloqa">
+  <div class="wrap">
+    <h2>Milliy mahsulot</h2>
+    <a class="big" href="tel:+998990005555">+998 99 000 55 55</a>
+    <div class="cols">
+      <div>
+        <h3>Ijtimoiy tarmoqlar</h3>
+        <a href="https://www.instagram.com/milliycola/" target="_blank" rel="noopener">Instagram — @milliycola</a>
+        <a href="https://www.youtube.com/@milliycola.uzbekistan" target="_blank" rel="noopener">YouTube — MILLIY COLA</a>
+      </div>
+      <div>
+        <h3>Ishlab chiqaruvchi</h3>
+        <p>«Sayhun Group Bottlers» MCHJ</p>
+        <small>Toshkent viloyati, Bo'stonliq tumani, G'azalkent shahri, Sayxun ko'chasi, 9</small>
+        <a href="https://www.sayhun.com/milliy-cola" target="_blank" rel="noopener">sayhun.com</a>
+      </div>
+      <div>
+        <h3>Ulgurji savdo</h3>
+        <p>«Milliy Cola Group» MCHJ</p>
+        <small>Toshkent shahri, Chilonzor tumani, Beshyog'och ko'chasi, Beshyog'och dehqon bozori</small>
+      </div>
+    </div>
+
+    <footer>
+      <div class="row">
+        <img src="assets/logo-white.png" alt="Milliy Cola">
+        <span>© 2026 Milliy Cola. Barcha huquqlar himoyalangan.</span>
+        <span>Developed by <a href="https://innosoft-systems.uz" target="_blank" rel="noopener">Innosoft Systems</a></span>
+      </div>
+      <details>
+        <summary>Sahifadagi faktlar manbalari</summary>
+        <ol>
+          <li>Brendning YouTube kanali (@milliycola.uzbekistan) va Instagram sahifasi (@milliycola) — brend tavsifi, shiorlar, kuzatuvchilar soni.</li>
+          <li>sayhun.com/milliy-cola — hajmlar, tarkib, saqlash shartlari.</li>
+          <li>platina.uz, 2024-yil 7-avgust — laboratoriya tekshiruvi natijalari.</li>
+          <li>uznews.uz, 2024-yil 26-mart — «Vaqf» fondi bilan kelishuv (reklama materiali).</li>
+          <li>orginfo.uz — «Sayhun Group Bottlers» va «Milliy Cola Group» MCHJ ro'yxatdan o'tgan sanalar va manzillar.</li>
+          <li>uzasiaexport.com — xodimlar soni, FSSC 22000 sertifikati, eksport bozorlari.</li>
+          <li>ifazo.uz, 2023-yil 28-dekabr — brend haqidagi ilk maqolalardan biri.</li>
+          <li>Telefon raqami va «Klassik ta'm · Milliy mahsulot · Xalqaro sifat» shiorlari — brend filmidagi furgon yozuvlaridan.</li>
+        </ol>
+      </details>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s,r){return (r||document).querySelector(s)}, $$ = function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+
+  /* preloader -> hero entrance */
+  function ready(){ $('#pre').classList.add('done'); document.body.classList.add('ready'); }
+  var t0 = Date.now();
+  window.addEventListener('load', function(){ setTimeout(ready, Math.max(0, 1500-(Date.now()-t0))); });
+  setTimeout(ready, 4000);
+
+  /* word-by-word scroll reveal */
+  var wordBlocks = $$('[data-words]').map(function(el){
+    var words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    words.forEach(function(w,i){ var s=document.createElement('span'); s.className='w'; s.textContent=w; el.appendChild(s); if(i<words.length-1) el.appendChild(document.createTextNode(' ')); });
+    return {el:el, spans:$$('.w',el)};
+  });
+
+  /* count-up numbers */
+  function fmt(v,dec){ return v.toFixed(dec).replace('.',','); }
+  function countUp(el){
+    var end=parseFloat(el.dataset.count), dec=+(el.dataset.dec||0), suf=el.dataset.suf||'';
+    if(reduce||end===0){ el.textContent=fmt(end,dec)+suf; return; }
+    var s=performance.now();
+    (function step(n){ var p=Math.min(1,(n-s)/1400), e=1-Math.pow(1-p,3); el.textContent=fmt(end*e,dec)+suf; if(p<1) requestAnimationFrame(step); })(s);
+  }
+
+  /* in-view observer */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if(e.target.dataset.count!==undefined) countUp(e.target);
+      io.unobserve(e.target);
+    });
+  },{threshold:.15});
+  $$('.tests li,[data-count]').forEach(function(el){ io.observe(el); });
+
+  /* scroll-driven effects */
+  var hdr=$('#hdr'), player=$('#player'), tl=$('#tl'), bar=$('#tlbar'), evs=$$('.ev'), drift=$('[data-drift]'), pars=$$('[data-par]');
+  var reveals=$$('.reveal');
+  var links=$$('nav a'), secs=links.map(function(a){return $(a.getAttribute('href'))});
+  function onScroll(){
+    var vh=innerHeight, y=scrollY;
+    hdr.classList.toggle('solid', y>vh*.7);
+    reveals.forEach(function(el){ if(el.getBoundingClientRect().top < vh*.82) el.classList.add('in'); });
+    wordBlocks.forEach(function(b){
+      var r=b.el.getBoundingClientRect(), p=(vh*.85-r.top)/(r.height+vh*.4);
+      var n=Math.round(Math.max(0,Math.min(1,p))*b.spans.length);
+      b.spans.forEach(function(s,i){ s.classList.toggle('lit', reduce||i<n); });
+    });
+    if(!reduce){
+      var pr=player.getBoundingClientRect(), pp=Math.max(0,Math.min(1,(vh-pr.top)/(vh*.75)));
+      player.style.transform='scale('+(0.86+0.14*pp)+')';
+      if(drift){ var dr=drift.parentNode.getBoundingClientRect(); drift.style.transform='translateX('+(-(vh-dr.top)*0.12)+'px)'; }
+      pars.forEach(function(im){ var r=im.parentNode.getBoundingClientRect(); var p=(r.top+r.height/2-vh/2)/vh; im.style.transform='translateY('+(-8+p*-8)+'%)'; });
+    }
+    var tr=tl.getBoundingClientRect(), tp=Math.max(0,Math.min(1,(vh*.6-tr.top)/tr.height));
+    bar.style.height=(tp*(tr.height-12))+'px';
+    evs.forEach(function(ev){ ev.classList.toggle('in', ev.getBoundingClientRect().top < vh*.62); });
+    var cur=-1; secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top < vh*.45) cur=i; });
+    links.forEach(function(a,i){ a.classList.toggle('on', i===cur); });
+  }
+  var tick=false;
+  addEventListener('scroll', function(){ if(!tick){ tick=true; requestAnimationFrame(function(){ onScroll(); tick=false; }); } }, {passive:true});
+  addEventListener('resize', onScroll); onScroll();
+
+  /* size picker */
+  var note=$('#sizenote');
+  $$('.sizes button').forEach(function(b){ b.addEventListener('click', function(){
+    $$('.sizes button').forEach(function(x){ x.setAttribute('aria-pressed', x===b); });
+    note.textContent=b.dataset.note;
+  }); });
+
+  /* film player */
+  var fv=$('#filmv'), pb=$('#playbtn');
+  pb.addEventListener('click', function(){ fv.controls=true; fv.play(); pb.classList.add('off'); });
+  fv.addEventListener('ended', function(){ pb.classList.remove('off'); fv.controls=false; });
+  new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting && !fv.paused) fv.pause(); }); },{threshold:.1}).observe(fv);
+
+  /* drag to scroll photo strip */
+  var strip=$('#strip'), down=false, sx=0, sl=0;
+  strip.addEventListener('pointerdown', function(e){ if(e.pointerType!=='mouse') return; down=true; sx=e.clientX; sl=strip.scrollLeft; strip.style.scrollSnapType='none'; strip.style.cursor='grabbing'; });
+  addEventListener('pointermove', function(e){ if(down) strip.scrollLeft=sl-(e.clientX-sx); });
+  addEventListener('pointerup', function(){ if(down){ down=false; strip.style.scrollSnapType=''; strip.style.cursor=''; } });
+  $$('img',strip).forEach(function(i){ i.draggable=false; });
+
+  /* cola bubbles in the hero */
+  var cv=$('#bubbles');
+  if(cv && !reduce){
+    var cx=cv.getContext('2d'), W, H, D=Math.min(2,devicePixelRatio||1), bs=[], mx=-999, my=-999;
+    function size(){ W=cv.clientWidth; H=cv.clientHeight; cv.width=W*D; cv.height=H*D; cx.setTransform(D,0,0,D,0,0); }
+    function mk(any){ return {x:Math.random()*W, y:any?Math.random()*H:H+20, r:2+Math.random()*9, v:.3+Math.random()*1.3, w:Math.random()*6.28, a:.12+Math.random()*.35}; }
+    size(); for(var i=0;i<70;i++) bs.push(mk(true));
+    addEventListener('resize', size);
+    cv.parentNode.addEventListener('pointermove', function(e){ var r=cv.getBoundingClientRect(); mx=e.clientX-r.left; my=e.clientY-r.top; });
+    var vis=true; new IntersectionObserver(function(es){ vis=es[0].isIntersecting; if(vis) loop(); }).observe(cv);
+    function loop(){
+      if(!vis) return;
+      cx.clearRect(0,0,W,H);
+      for(var i=0;i<bs.length;i++){ var b=bs[i];
+        b.y-=b.v; b.w+=.03; b.x+=Math.sin(b.w)*.5;
+        var dx=b.x-mx, dy=b.y-my, d=dx*dx+dy*dy; if(d<12000){ var f=(12000-d)/12000; b.x+=dx*.03*f; b.y+=dy*.03*f; }
+        if(b.y<-20) bs[i]=mk(false);
+        cx.beginPath(); cx.arc(b.x,b.y,b.r,0,6.283); cx.strokeStyle='rgba(255,255,255,'+b.a+')'; cx.lineWidth=1.2; cx.stroke();
+        cx.beginPath(); cx.arc(b.x-b.r*.35,b.y-b.r*.35,b.r*.22,0,6.283); cx.fillStyle='rgba(255,255,255,'+(b.a+.15)+')'; cx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  }
+})();
+</script>
+</body>
+</html>
